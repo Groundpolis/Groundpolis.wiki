@@ -1,0 +1,156 @@
+# 運用者向け Groundpolis 手引書
+
+本書は、Groundpolis インスタンスを運用する方法をまとめた手引書である。
+
+## サーバー構築方法
+
+本書では、Linux サーバーで動かすことを想定している。Windows や macOS での動作も確認されてはいるが、サポートはしていないので悪しからず。
+
+### 1. 下ごしらえ
+
+Groundpolis を運用する上で、いくつか必要なアプリケーションがある。次のソフトウェアを、お使いの OS での方法に則ってインストールすること。
+
+- Node.js (12.x か 14.x)
+- PostgreSQL (10以上)
+- Redis
+- Git
+
+#### オプション
+
+- Yarn
+  - 直接インストールしなくても使えるが、その場合は、本書の `yarn` を `npx yarn` に置き換えること。
+- ElasticSearch
+  - 導入することで、検索機能を高速化できる。
+- FFmpeg
+  - 導入することで、動画のサムネイル生成など、いくつかのメディア関連の機能が使えるようになる。
+
+### 2. ユーザー作成
+
+専用のユーザーアカウントを作成する。無くても動作はするが、セキュリティの観点で望ましいとされる。
+
+#### debian / ubuntu の場合
+
+```
+adduser --disabled-password --disabled-login groundpolis
+```
+
+#### CentOS の場合
+
+```
+useradd -s /sbin/nologin groundpolis
+```
+
+### 3. Groundpolis のインストール
+
+お使いの OS のシェルを使って次のように進める。
+
+```sh
+# 1. 先程作成したアカウントを使う
+su - groundpolis
+
+# 2. Git リポジトリから最新版の Groundpolis をクローンする
+git clone -b master git://github.com/Groundpolis/Groundpolis.git
+
+# 3. リポジトリに移動
+cd Groundpolis
+
+# 4. 必要なライブラリをインストールする
+yarn
+```
+
+### 4. 設定ファイルの編集
+
+1. `.config/example.yml` というファイルを `default.yml` という名前で同フォルダにコピーする。
+2. コピーしたファイルを開き、示される手順に従って編集する。
+
+### 5. データベースの作成
+
+1. `su postgres` コマンドで PostgreSQL のスーパーユーザーになる
+2. `createuser <4.で設定したDBのユーザー名> -W` コマンドを実行する
+3. パスワードを設定するよう促されるので、 5.で設定したパスワードを指定する
+4. `createdb <4.で設定したデータベース名> -O <4.で設定したDBのユーザー名>` コマンドを実行する
+
+### 6. ビルドおよびデータベースの初期化
+
+1. `NODE_ENV=production yarn build` を実行し、ソフトウェアをビルドする
+2. `yarn run init` を実行し、データベースを初期化する
+
+### 7. 起動
+
+普通に起動するだけであれば、次のコマンドを実行する。
+
+```sh
+NODE_ENV=production yarn start
+```
+
+#### systemd を用いた起動
+
+systemd を用いてデーモンとして常時起動することもできる。
+
+1. systemd のサービス定義ファイルを作成
+
+    `/etc/systemd/system/misskey.service`
+
+2. ファイルを開き、編集する
+
+    編集例:
+	```ini
+	[Unit]
+    Description=Groundpolis daemon
+
+    [Service]
+    Type=simple
+    User=groundpolis
+    ExecStart=/usr/bin/npm start
+    WorkingDirectory=/home/groundpolis/groundpolis
+    Environment="NODE_ENV=production"
+    TimeoutSec=60
+    StandardOutput=syslog
+    StandardError=syslog
+    SyslogIdentifier=misskey
+    Restart=always
+
+    [Install]
+    WantedBy=multi-user.target
+    ```
+
+    CentOS で、1024 以下のポートを使用して Groundpolis を使用する場合、`ExecStart=/usr/bin/sudo /usr/bin/npm start` に置き換えること。
+
+3. systemd を再読み込みし、サービスを有効化
+
+    `systemctl daemon-reload; systemctl enable groundpolis`
+
+4. サービスを起動
+
+    `systemctl start groundpolis`
+
+#### 更新
+
+Groundpolis の最新版がリリースされた場合、お使いのインスタンスを更新する必要があります。
+
+##### アップデートスクリプトを使う (推奨)
+
+systemd および nginx を使用して Groundpolis を運用している UNIX 環境向けだが、アップデートスクリプトを用いて簡単にアップデートできる。
+
+普通にアップデートする場合は、Groundpolis のディレクトリ内にて
+
+```
+./update
+```
+
+するだけで良い。マイグレーションを伴うアップデートを行う場合は
+
+```
+./update --migrate
+```
+
+とすること。
+
+##### 手動でアップデートする
+
+コマンドを用いて手動でアップデートすることもできる。次に手順を示す。
+
+1. `git pull`
+2. `yarn`
+3. `NODE_ENV=production yarn build`
+4. `yarn migrate`
