@@ -89,7 +89,7 @@ systemd を用いてデーモンとして常時起動することもできる。
 
 1. systemd のサービス定義ファイルを作成
 
-    `/etc/systemd/system/misskey.service`
+    `/etc/systemd/system/groundpolis.service`
 
 2. ファイルを開き、編集する
 
