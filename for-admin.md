@@ -128,9 +128,9 @@ systemd を用いてデーモンとして常時起動することもできる。
 
 Groundpolis の最新版がリリースされた場合、お使いのインスタンスを更新する必要がある。
 
-##### アップデートスクリプトを使う (推奨)
+##### Groundpolis Update Toolsを使う (推奨)
 
-systemd および nginx を使用して Groundpolis を運用している UNIX 環境向けだが、アップデートスクリプトを用いて簡単にアップデートできる。
+macOS/Linux環境向けだが、アップデートスクリプトを用いて簡単にアップデートできる。
 
 普通にアップデートする場合は、Groundpolis のディレクトリ内にて
 
@@ -141,7 +141,7 @@ systemd および nginx を使用して Groundpolis を運用している UNIX �
 するだけで良い。マイグレーションを伴うアップデートを行う場合は
 
 ```
-./update --migrate
+./update migrate
 ```
 
 とすること。
