@@ -28,16 +28,20 @@ Groundpolis を運用する上で、いくつか必要なアプリケーショ�
 
 専用のユーザーアカウントを作成する。無くても動作はするが、セキュリティの観点で望ましいとされる。
 
+<!-- Groundpolisで使うくらいならadduserを介する意味はそんなにないので、useraddに統一する
+
 #### debian / ubuntu の場合
 
 ```
-adduser --disabled-password --disabled-login groundpolis
+adduser groundpolis
 ```
 
 #### CentOS の場合
 
+-->
+
 ```
-useradd -s /sbin/nologin groundpolis
+useradd -m -s /bin/bash groundpolis
 ```
 
 ### 3. Groundpolis のインストール
@@ -45,17 +49,20 @@ useradd -s /sbin/nologin groundpolis
 お使いの OS のシェルを使って次のように進める。
 
 ```sh
-# 1. 先程作成したアカウントを使う
-su - groundpolis
+# 1. 先程作成したアカウントにログインする
+sudo su - groundpolis
 
-# 2. Git リポジトリから最新版の Groundpolis をクローンする
+# 2. Groundpolis をダウンロードするべき場所に移動する。今回はホームディレクトリに作成する
+cd ~
+
+# 3. Git リポジトリから最新版の Groundpolis をクローンする
 git clone -b master git://github.com/Groundpolis/Groundpolis.git
 
-# 3. リポジトリに移動
+# 4. リポジトリに移動
 cd Groundpolis
 
-# 4. 必要なライブラリをインストールする
-yarn
+# 5. 必要なライブラリをインストールする
+yarn install
 ```
 
 ### 4. 設定ファイルの編集
@@ -65,14 +72,14 @@ yarn
 
 ### 5. データベースの作成
 
-1. `su postgres` コマンドで PostgreSQL のスーパーユーザーになる
-2. `createuser <4.で設定したDBのユーザー名> -W` コマンドを実行する
-3. パスワードを設定するよう促されるので、 5.で設定したパスワードを指定する
-4. `createdb <4.で設定したデータベース名> -O <4.で設定したDBのユーザー名>` コマンドを実行する
+1. `sudo su postgres` コマンドで PostgreSQL のスーパーユーザーになる
+2. `createuser (4.で設定したDBのユーザー名) -W` コマンドを実行する
+3. パスワードを設定するよう促されるので、 4.で設定したパスワードを指定する
+4. `createdb (4.で設定したデータベース名) -O (4.で設定したDBのユーザー名)` コマンドを実行する
 
 ### 6. ビルドおよびデータベースの初期化
 
-1. `NODE_ENV=production yarn build` を実行し、ソフトウェアをビルドする
+1. `yarn build-product` を実行し、ソフトウェアをビルドする
 2. `yarn run init` を実行し、データベースを初期化する
 
 ### 7. 起動
@@ -132,6 +139,8 @@ Groundpolis の最新版がリリースされた場合、お使いのインス�
 
 macOS/Linux環境向けだが、アップデートスクリプトを用いて簡単にアップデートできる。
 
+使用する場合は、はじめに`update.default.env`ファイルを`update.env`ファイルにコピーして、中身を編集する必要がある。
+
 普通にアップデートする場合は、Groundpolis のディレクトリ内にて
 
 ```
@@ -144,13 +153,19 @@ macOS/Linux環境向けだが、アップデートスクリプトを用いて簡
 ./update migrate
 ```
 
-とすること。
+とすること。その他の使い方は
+
+```
+./update -h
+```
+
+とすることで確認できる。
 
 ##### 手動でアップデートする
 
 コマンドを用いて手動でアップデートすることもできる。次に手順を示す。
 
 1. `git pull`
-2. `yarn`
-3. `NODE_ENV=production yarn build`
+2. `yarn install`
+3. `yarn build-product`
 4. `yarn migrate`
