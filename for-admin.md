@@ -169,3 +169,13 @@ macOS/Linux環境向けだが、アップデートスクリプトを用いて簡
 2. `yarn install`
 3. `yarn build-product`
 4. `yarn migrate`
+
+## トラブルシューティング
+
+### systemdでnpmが無いと言われる
+
+npmのインストール場所を確認して、サービスファイル内のnpmのパスを書き換える必要があります。以下のいずれかのコマンドを試して、npmコマンドがインストールされている場所を調べます。
+
+* `where npm`
+* `which npm`
+* `type npm`
