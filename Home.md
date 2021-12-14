@@ -2,10 +2,23 @@
 
 Groundpolis Wiki へようこそ。ここには Groundpolis の開発・運用についての手引書を置いています。
 
+## Groundpolis ユーザー向け
+
+ユーザーの方は、サイドバーから [ヘルプ] を開き情報を得てください。
+
+もしわからないことがあれば、[Xeltica Support Discord](https://discord.gg/z2C7uG62fC)にてお気軽にどうぞ！
+
+## Groundpolis インスタンス運用者向け
+
 - [サーバー構築手順](for-admin)
-- 開発者はこちら（未執筆）
+
+## Groundpolis サードパーティアプリ開発者向け
+
+まだ何もないです・・・
+
+## Groundpolis 開発チーム向け
+
+- [なぜGroundpolisが生まれたか](なぜGroundpolisが生まれたか)
 - [リリース方針](リリース方針)
-
-ユーザーの方は、所属する Groundpolis インスタンスにて、サイドバーから [ヘルプ] を開き、情報を得てください。
-
-もしわからないことがあれば、 https://groundpolis.app/@Support か https://groundpolis.app/@X に連絡してください。
+- [ブランチ運用方針](ブランチ運用方針)
+- [画面一覧](画面一覧)
