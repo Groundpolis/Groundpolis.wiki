@@ -10,7 +10,7 @@
 
 Groundpolis を運用する上で、いくつか必要なアプリケーションがある。次のソフトウェアを、お使いの OS での方法に則ってインストールすること。
 
-- Node.js (12.x か 14.x)
+- Node.js (16.x, 18.x)
 - PostgreSQL (10以上)
 - Redis
 - Git
