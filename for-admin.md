@@ -82,12 +82,6 @@ yarn install
 1. `yarn build-product` を実行し、ソフトウェアをビルドする
 2. `yarn run init` を実行し、データベースを初期化する
 
-#### ビルドできない場合
-
-現在、Groundpolisがビルドできない事例が相次いでいる。もしビルドできない場合は、ビルド済みのファイルを下記よりダウンロードし、展開したbuiltディレクトリをGroundpolisのインストールされているディレクトリにコピーする。
-
-[built.zip](https://github.com/Groundpolis/Groundpolis/releases/download/2021.12.2/built.zip)
-
 ### 7. 起動
 
 普通に起動するだけであれば、次のコマンドを実行する。
