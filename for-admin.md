@@ -56,7 +56,7 @@ sudo su - groundpolis
 cd ~
 
 # 3. Git リポジトリから最新版の Groundpolis をクローンする
-git clone -b master git://github.com/Groundpolis/Groundpolis.git
+git clone -b master https://github.com/Groundpolis/Groundpolis.git
 
 # 4. リポジトリに移動
 cd Groundpolis
